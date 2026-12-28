@@ -3,62 +3,64 @@
 <head>
 <meta charset="utf-8">
 <title>Skip level admin</title>
-<meta name="claude:search" content="Admin page for skip level discussions. The administrator adds managers, adds or changes their times, moves or releases bookings, resets PINs and reads a report on who held the most meetings and who was rated highest. Navy and off-white with bar charts.">
+<meta name="claude:search" content="Admin page for skip level discussions. The administrator adds managers, adds or changes their times, moves or releases bookings, resets PINs, uploads fonts, sets two colours and reads a report on who held the most meetings and who was rated highest. Navy and off-white with bar charts.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-/* Hilton Blue, Off-White, White, Black. The turquoise tint is from the secondary palette and used in charts only. */
-:root{color-scheme:light;--b:#002F61;--o:#F0E9E6;--w:#fff;--k:#000;--t:#799CB6;--line:color-mix(in srgb,#002F61 22%,transparent);
+/* Blue, beige and fonts can be changed in Design. Text is #1E1E1E on light and #F1F1F1 on blue. The turquoise tint is from the secondary palette and used in charts only. */
+:root{color-scheme:light;--b:#002F61;--o:#F0E9E6;--w:#fff;--k:#1E1E1E;--f:#F1F1F1;--t:#799CB6;--line:color-mix(in srgb,var(--b) 22%,transparent);
 --serif:"Hilton Serif","HiltonSerif",Newsreader,Georgia,serif;--sans:"Hilton Sans","HiltonSans",Mulish,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--o);color:var(--k);font:16px/1.5 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;color:var(--b);text-wrap:balance}h1{font-size:clamp(32px,5vw,44px)}h2{font-size:26px}h3{font-size:21px}p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;color:var(--k);text-wrap:balance}h1{font-size:clamp(32px,5vw,44px)}h2{font-size:26px}h3{font-size:21px}p{margin:0}
 .in{width:100%;max-width:1220px;margin-inline:auto;padding-inline:max(16px,4vw)}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--b);padding:6px 16px;font-weight:700;font-size:15px;transition:transform .2s var(--ease)}button:active{transform:scale(.98)}
-button.p{background:var(--b);color:var(--w)}button.t{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}button:disabled{opacity:.55;cursor:not-allowed}
+button{cursor:pointer;min-height:44px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--k);padding:6px 16px;font-weight:700;font-size:15px;transition:transform .2s var(--ease)}button:active{transform:scale(.98)}
+button.p{background:var(--b);color:var(--f)}button.t{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}button:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}header :focus-visible{outline-color:var(--w)}
-label{display:block;font-weight:700;font-size:14px;color:var(--b)}
+label{display:block;font-weight:700;font-size:14px;color:var(--k)}
 input:not([type=checkbox]),select{width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--b);border-radius:4px;background:var(--w);font-size:16px;font-weight:400;color:var(--k)}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--b)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.small{font-size:14px}[hidden]{display:none!important}
 .card{background:var(--w);border-radius:6px;padding:clamp(16px,2.4vw,26px)}
-form{display:grid;gap:14px}.msg:not(:empty){font-weight:700;color:var(--b);border:1px solid var(--b);border-radius:4px;padding:10px 12px;background:var(--o)}
+form{display:grid;gap:14px}.msg:not(:empty){font-weight:700;color:var(--k);border:1px solid var(--b);border-radius:4px;padding:10px 12px;background:var(--o)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}.rise>*{animation:rise .6s var(--ease) backwards}.rise>:nth-child(2){animation-delay:.06s}.rise>:nth-child(3){animation-delay:.12s}.rise>:nth-child(n+4){animation-delay:.18s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--b);color:var(--w)}header .in{padding-top:18px}header b{font:500 21px var(--serif)}header button{color:var(--w)}
+header{background:var(--b);color:var(--f)}header .in{padding-top:18px}header b{font:500 21px var(--serif)}header button{color:var(--f)}
 nav{display:flex;overflow-x:auto;margin-top:8px}nav button{border:0;border-radius:0;border-bottom:4px solid transparent;flex:none;padding-inline:14px;min-height:48px}nav button:first-child{margin-inline-start:-14px}nav [aria-current=page]{border-color:var(--o)}
 main{flex:1;padding-block:clamp(22px,3vw,44px)}main>*+*{margin-top:18px}
 #prev{background:var(--w);border-bottom:1px solid var(--line);font-size:14px;padding-block:8px}
-#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:560px;background:var(--b);color:var(--w);border:2px solid var(--w);border-radius:6px;padding:14px 18px;font-weight:700;z-index:9}#toast:empty{display:none}
-.best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.best>div{background:var(--b);color:var(--w);border-radius:6px;padding:clamp(18px,3vw,34px);display:grid;gap:6px;align-content:start}.best h2{color:var(--w);font-size:clamp(28px,4vw,42px)}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--w);border-radius:6px;padding:18px clamp(16px,2.4vw,26px)}.figs b{display:block;font:500 34px/1.1 var(--serif);color:var(--b)}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:560px;background:var(--b);color:var(--f);border:2px solid var(--w);border-radius:6px;padding:14px 18px;font-weight:700;z-index:9}#toast:empty{display:none}
+.best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.best>div{background:var(--b);color:var(--f);border-radius:6px;padding:clamp(18px,3vw,34px);display:grid;gap:6px;align-content:start}.best h2{color:var(--f);font-size:clamp(28px,4vw,42px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--w);border-radius:6px;padding:18px clamp(16px,2.4vw,26px)}.figs b{display:block;font:500 34px/1.1 var(--serif);color:var(--k)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bar>:last-child{white-space:nowrap}.bars{display:grid;gap:12px;margin-top:16px}.bar{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr) 118px;gap:12px;align-items:center;font-size:15px}.bar span:first-child{overflow-wrap:anywhere}
 .trk{display:flex;gap:2px;height:18px;border-inline-start:1px solid var(--b)}.trk i{background:var(--b);animation:grow .9s var(--ease) backwards;transform-origin:left}.trk i.u{background:var(--t)}.trk i:last-child{border-radius:0 4px 4px 0}@keyframes grow{from{transform:scaleX(0)}}
 .key{display:flex;gap:16px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--b);margin-inline-end:6px}.key .u{background:var(--t)}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--w)}th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}thead th{background:var(--b);color:var(--w);font-size:14px;vertical-align:bottom;overflow-wrap:normal}td:first-child{min-width:120px}.num{text-align:end;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--w)}th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}thead th{background:var(--b);color:var(--f);font-size:14px;vertical-align:bottom;overflow-wrap:normal}td:first-child{min-width:120px}.num{text-align:end;font-variant-numeric:tabular-nums}
 blockquote{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}blockquote:last-child{border:0}
 .mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:start}.mgr ul{list-style:none;margin:14px 0;padding:0}.mgr li{border-top:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px}.mgr li button{padding-inline:8px}
 .tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.sam{border-radius:6px;padding:16px;border:1px solid var(--line)}.sam p{margin-top:6px}.sam.bl{background:var(--b);color:var(--f)}.sam.bl h3{color:var(--f)}.sam.be{background:var(--o)}.pick{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:end}.pick input[type=color]{padding:4px;height:46px;cursor:pointer}
 dialog{border:0;border-radius:8px;padding:24px;width:min(480px,calc(100% - 32px));color:var(--k);background:var(--w)}dialog[open]{animation:rise .4s var(--ease)}dialog::backdrop{background:color-mix(in srgb,var(--b) 70%,transparent)}
-footer{background:var(--b);color:var(--w);font-size:14px;padding-block:16px}
+footer{background:var(--b);color:var(--f);font-size:14px;padding-block:16px}
 @media(max-width:820px){.best,.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:minmax(0,1fr)}
-table.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:8px solid var(--o)}.stack td{border:0;padding:3px 0;display:flex;gap:10px;text-align:start}.stack td::before{content:attr(data-l);flex:0 0 42%;max-width:150px;font-weight:700;color:var(--b)}
+table.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:8px solid var(--o)}.stack td{border:0;padding:3px 0;display:flex;gap:10px;text-align:start}.stack td::before{content:attr(data-l);flex:0 0 42%;max-width:150px;font-weight:700;color:var(--k)}
 .bar{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bar .trk{grid-column:1/-1;grid-row:2}}
 @media print{header nav,header button,#prev,.noprint,#toast{display:none!important}body,.card{background:#fff}.card,.best>div,tr,blockquote{break-inside:avoid}*{animation:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<div id="prev" hidden><div class="in"><b>Preview.</b> Made-up managers, bookings and feedback, shown as if today were 27 January 2027. Try anything: changes reset when you reload.</div></div>
+<div id="prev" hidden><div class="in"><b>Preview.</b> Made-up managers, bookings and feedback, shown as if today were 27 January 2027. Try anything: changes reset when you reload, but fonts and colours stay on this device.</div></div>
 <header><div class="in"><div class="row sp"><b>Skip level admin</b><span class="row" id="top" hidden><button class="t" data-a="reload">Refresh</button><button class="t" data-a="out" id="out">Sign out</button></span></div>
-<nav id="nav" aria-label="Sections" hidden><button data-a="go" data-v="report">Report</button><button data-a="go" data-v="managers">Managers</button><button data-a="go" data-v="bookings">Bookings</button><button data-a="go" data-v="settings">Settings</button></nav><div id="pad" style="height:18px"></div></div></header>
+<nav id="nav" aria-label="Sections" hidden><button data-a="go" data-v="report">Report</button><button data-a="go" data-v="managers">Managers</button><button data-a="go" data-v="bookings">Bookings</button><button data-a="go" data-v="design">Design</button><button data-a="go" data-v="settings">Settings</button></nav><div id="pad" style="height:18px"></div></div></header>
 <main class="in" id="m"></main>
 <div id="toast" role="status"></div>
 <dialog id="dlg" aria-labelledby="dh"><form id="f-dlg"></form></dialog>
 <footer><div class="in" id="copy"></div></footer>
 <script src="config.js"></script>
+<script src="brand.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,7 +68,7 @@ const cfg=window.SKIP_LEVEL||{},LIVE=!!(cfg.url&&cfg.key),H=36e5,ms=t=>+new Date
 const QS=['Open to listening','Receptive to suggestions','Made me feel comfortable'];
 const fmt=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',...o}).format(new Date(t));
 const day=t=>fmt(t,{weekday:'short',day:'numeric',month:'short'}),hm=t=>fmt(t,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),span=t=>hm(t)+' to '+hm(ms(t)+H),when=t=>day(t)+', '+span(t);
-const E={badpass:'That passcode is not right.',locked:'Too many wrong tries. Please wait 15 minutes, then try again.',net:'The page could not reach the server. Please check your connection and try again.',name:'Please enter a name.',past:'Please choose a date and time in the future.',started:'That meeting has already started, so it cannot be moved.',taken:'That time has just been taken. Please choose another.',booked:'There is a booking on this. Move or release the booking first.',dup:'This manager already has that time.',short:'The new passcode needs at least 10 characters.'};
+const E={badpass:'That passcode is not right.',locked:'Too many wrong tries. Please wait 15 minutes, then try again.',net:'The page could not reach the server. Please check your connection and try again.',name:'Please enter a name.',past:'Please choose a date and time in the future.',started:'That meeting has already started, so it cannot be moved.',taken:'That time has just been taken. Please choose another.',booked:'There is a booking on this. Move or release the booking first.',dup:'This manager already has that time.',short:'The new passcode needs at least 6 characters.',colour:'Please enter colour codes like #002F61.',font:'That font file could not be saved. Please use a WOFF2, WOFF, TTF or OTF file up to 1.5 MB.'};
 const why=r=>E[r.error]||'Something went wrong. Please try again.';
 
 /* ---- Preview data: made up, kept in memory only ---- */
@@ -84,11 +86,11 @@ const mock=(f,p)=>{D=D||seed();const L=D.leaders,M=D.members,l=L.find(x=>x.id==p
  if(f==='slot_move'){if(on(p.id)&&ms(t.s.at)<=n)return{error:'started'};if(dup(t.q,p.id))return{error:'dup'};t.s.at=p.at}
  if(f==='slot_del'){if(on(p.id))return{error:'booked'};t.q.slots.splice(t.q.slots.indexOf(t.s),1)}
  if(f==='assign'){if(m.slot&&ms(find(m.slot).s.at)<=n)return{error:'started'};if(!find(p.slot)||on(p.slot)||ms(find(p.slot).s.at)<=n)return{error:'taken'};m.slot=p.slot}
- if(f==='unbook')Object.assign(m,{slot:null,r1:null,r2:null,r3:null,note:null,sent:false});if(f==='member_del')M.splice(M.indexOf(m),1);if(f==='resetpin')m.nopin=true;if(f==='domain')D.domain=p.domain.trim().replace(/^@/,'').toLowerCase();if(f==='passcode'&&p.new.length<10)return{error:'short'};
+ if(f==='unbook')Object.assign(m,{slot:null,r1:null,r2:null,r3:null,note:null,sent:false});if(f==='member_del')M.splice(M.indexOf(m),1);if(f==='resetpin')m.nopin=true;if(f==='domain')D.domain=p.domain.trim().replace(/^@/,'').toLowerCase();if(f==='passcode'&&p.new.length<6)return{error:'short'};
  for(const q of L)q.slots.sort((a,b)=>ms(a.at)-ms(b.at));return{...D,now:n}};
 
 let pass='',S=null,tab='report',names=false,q='',fm='',fs='',job=null,tt;
-const call=async(f,p={})=>{let r;if(!LIVE)r=JSON.parse(JSON.stringify(mock(f,p)));else try{const x=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/sl_admin',{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify({p_pass:pass,p_action:f,p}),signal:AbortSignal.timeout(15000)});r=x.ok?await x.json():{error:'net'}}catch{r={error:'net'}}
+const call=async(f,p={})=>{let r;if(!LIVE)r=JSON.parse(JSON.stringify(mock(f,p)));else try{const x=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/sl_admin',{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify({p_pass:pass,p_action:f,p}),signal:AbortSignal.timeout(f==="font"?90000:15000)});r=x.ok?await x.json():{error:'net'}}catch{r={error:'net'}}
  if(!r.error){r.got=Date.now();S=r}return r};
 const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',7000)};
 const slotOf=id=>{for(const l of S.leaders)for(const s of l.slots)if(s.id===id)return{l,s}},who=id=>S.members.find(m=>m.slot===id);
@@ -119,10 +121,23 @@ const rows=()=>{const R=S.members.map(m=>{const x=m.slot&&slotOf(m.slot);return{
  return R.length?`<table class="stack"><thead><tr><th>Team member</th><th>Manager</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody>${R.map(({m,x,st})=>`<tr><td data-l="Team member"><span><b>${esc(m.name)}</b><br><span class="small">${esc(m.email)}</span></span></td><td data-l="Manager">${x?esc(x.l.name):'None'}</td><td data-l="Time">${x?esc(when(x.s.at)):'None'}</td><td data-l="Status">${ST[st]}${m.nopin?', needs a new PIN':''}</td><td data-l="Actions"><span class="row" style="gap:0 4px">${st==='none'||st==='up'?`<button class="t" data-a="assign" data-id="${esc(m.id)}">${x?'Move':'Book a time'}</button>`:''}${x?`<button class="t" data-a="rel" data-id="${esc(m.id)}">Release</button>`:''}${m.nopin?'':`<button class="t" data-a="rpin" data-id="${esc(m.id)}">Reset PIN</button>`}<button class="t" data-a="delp" data-id="${esc(m.id)}">Delete</button></span></td></tr>`).join('')}</tbody></table>`:`<p class="card">${S.members.length?'Nobody matches this search.':'Nobody has registered yet. Bookings will appear here.'}</p>`};
 const bookings=()=>`<div class="row sp"><h1>Bookings</h1><button data-a="copyb">Copy list for Excel</button></div><div class="tools"><label>Search name or email<input id="q" type="search" value="${esc(q)}"></label><label>Manager<select id="fm"><option value="">All managers</option>${S.leaders.map(l=>`<option value="${esc(l.id)}" ${fm==l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><label>Status<select id="fs"><option value="">All</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${fs===k?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="rows">${rows()}</div>`;
 const settings=()=>`<h1>Settings</h1><div class="cols"><form class="card" id="f-dom"><h2>Who can register</h2><label>Email must end in @<input id="dom" value="${esc(S.domain)}"></label><p class="small">Leave empty to allow any email address.</p><p class="msg" role="status"></p><div><button class="p">Save</button></div></form>
- <form class="card" id="f-pw"><h2>Change admin passcode</h2><label>New passcode<input id="pw" type="password" autocomplete="new-password" minlength="10" required></label><label>Repeat new passcode<input id="pw2" type="password" autocomplete="new-password" required></label><p class="small">At least 10 characters. Anyone with it can see all bookings and feedback.</p><p class="msg" role="status"></p><div><button class="p">Change passcode</button></div></form></div>`;
-const draw=()=>{$('#prev').hidden=LIVE;$('#out').hidden=!LIVE;$('#nav').hidden=$('#top').hidden=!S;$('#pad').hidden=!!S;
- if(!S){$('#m').innerHTML=`<form id="f-in" class="card" style="max-width:440px;margin:5vh auto"><h1>Admin sign in</h1><label>Passcode<input id="pass" type="password" autocomplete="current-password" required></label><p class="msg" role="alert"></p><button class="p">Sign in</button></form>`;return}
- document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#m').innerHTML={report,managers,bookings,settings}[tab]()};
+ <form class="card" id="f-pw"><h2>Change admin passcode</h2><label>New passcode<input id="pw" type="password" autocomplete="new-password" minlength="6" required></label><label>Repeat new passcode<input id="pw2" type="password" autocomplete="new-password" required></label><p class="small">At least 6 characters. Longer is safer. Anyone with it can see all bookings and feedback.</p><p class="msg" role="status"></p><div><button class="p">Change passcode</button></div></form></div>`;
+const FN={primary:['Primary font','Headings, such as Hilton Serif'],secondary:['Secondary font','Body text and buttons, such as Hilton Sans']};
+const design=()=>{const d=SLDesign.get();return`<h1>Design</h1><p>Changes apply to the team page and this admin page.</p><div class="cols">${Object.entries(FN).map(([k,[t,u]])=>`<form class="card" data-font="${k}"><div><h2>${t}</h2><p>${u}</p></div><div class="sam be">${k==='primary'?'<h3>Skip level discussions</h3>':'<p style="margin:0">Choose a leader and an open time. 0123456789</p>'}<p class="small">In use: ${esc(d.fonts[k]?.name||'standard font')}</p></div><label>Font file<input id="ff-${k}" type="file" accept=".woff2,.woff,.ttf,.otf" required></label><p class="small">WOFF2, WOFF, TTF or OTF, up to 1.5 MB. Use the regular weight.</p><p class="msg" role="status"></p><div class="row"><button class="p">Upload font</button>${d.fonts[k]?`<button type="button" class="t" data-a="nofont" data-id="${k}">Remove font</button>`:''}</div></form>`).join('')}</div>
+ <form class="card" id="f-col"><h2>Colours</h2><div class="cols">${[['blue','Blue'],['beige','Beige background']].map(([k,t])=>`<div class="pick"><input type="color" id="p-${k}" aria-label="${t} picker" value="${esc(d[k])}"><label>${t} colour code<input id="c-${k}" value="${esc(d[k])}" maxlength="7" spellcheck="false" autocapitalize="characters" required></label></div>`).join('')}</div>
+ <div class="cols"><div class="sam bl"><h3>Text on blue</h3><p>Always #F1F1F1</p></div><div class="sam be"><h3>Text on beige and white</h3><p>Always #1E1E1E</p></div></div><p class="msg" role="status"></p><div class="row"><button class="p">Save colours</button><button type="button" class="t" data-a="defcol">Use Hilton defaults</button></div></form>`};
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0),ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const tidy=v=>{v=v.trim();v=v[0]==='#'?v:'#'+v;return SLDesign.HEX.test(v)?v.toUpperCase():null};
+const saveCol=async(f,say)=>{const blue=tidy($('#c-blue').value),beige=tidy($('#c-beige').value);if(!blue||!beige)return say(E.colour);
+ if(ratio(blue,'#F1F1F1')<4.5)return say('This blue is too light: the #F1F1F1 text would be hard to read. Please choose a darker blue.');if(ratio(beige,'#1E1E1E')<4.5)return say('This background is too dark: the #1E1E1E text would be hard to read. Please choose a lighter one.');
+ if(LIVE){const r=await call('colours',{blue,beige});if(r.error)return say(why(r));await SLDesign.load()}else if(!SLDesign.localSave({blue,beige}))return say('This browser could not save the change.');draw();toast('Colours saved.')};
+const saveFont=async(f,say)=>{const k=f.dataset.font,file=$('#ff-'+k).files[0];if(!file)return say('Please choose a font file.');if(file.size>1572864)return say(E.font);
+ const buf=new Uint8Array(await file.arrayBuffer());try{await new FontFace('check',buf.slice()).load()}catch{return say('This file is not a font the browser can read. Please use WOFF2, WOFF, TTF or OTF.')}
+ let b='';for(let i=0;i<buf.length;i+=32768)b+=String.fromCharCode(...buf.subarray(i,i+32768));const data=btoa(b),name=file.name.slice(0,100);say('Uploading...');
+ if(LIVE){const r=await call('font',{slot:k,name,data});if(r.error)return say(why(r));await SLDesign.load()}else if(!SLDesign.localSave({fonts:{[k]:{name,data,ver:String(Date.now())}}}))return say('This browser has no room to keep the font in preview.');draw();toast('Font saved.')};
+const draw=()=>{$('#prev').hidden=LIVE;$('#nav').hidden=$('#top').hidden=!S;$('#pad').hidden=!!S;
+ if(!S){$('#m').innerHTML=`<form id="f-in" class="card" style="max-width:440px;margin:5vh auto"><h1>Admin sign in</h1><label>Passcode<input id="pass" type="password" autocomplete="current-password" required></label>${LIVE?'':'<p class="small">Preview: any passcode opens the sample data. Yours is checked once the database is connected.</p>'}<p class="msg" role="alert"></p><button class="p">Sign in</button></form>`;return}
+ document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#m').innerHTML={report,managers,bookings,design,settings}[tab]()};
 
 /* ---- Actions ---- */
 const ask=(title,body,label,run)=>{job=run;$('#f-dlg').innerHTML=`<h2 id="dh">${esc(title)}</h2>${body}<p class="msg" role="alert"></p><div class="row"><button class="p">${esc(label)}</button><button type="button" class="t" data-a="close">Cancel</button></div>`;$('#dlg').showModal()};
@@ -131,7 +146,7 @@ const iso=()=>$('#at').value?new Date($('#at').value+':00+04:00').toISOString():
 const atField=v=>`<label>Date and time (Dubai)<input id="at" type="datetime-local" value="${v}" min="${local(now())}" required></label>`,nameF=l=>`<label>Name<input id="nm" value="${esc(l?.name)}" maxlength="80" required></label><label>Job title<input id="jt" value="${esc(l?.title)}" maxlength="120"></label>`,nt=()=>({name:$('#nm').value,title:$('#jt').value});
 const lead=b=>S.leaders.find(l=>l.id==b.dataset.id),mem=b=>S.members.find(m=>m.id===b.dataset.id);
 const copy=async R=>{const c=v=>{v=String(v??'').replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(v)?"'"+v:v};try{await navigator.clipboard.writeText(R.map(r=>r.map(c).join('\t')).join('\n'));toast('Copied. Paste it into Excel.')}catch{toast('This browser blocked copying. Please try on a computer.')}};
-const acts={go:b=>{tab=b.dataset.v;draw();scrollTo(0,0)},close:()=>$('#dlg').close(),print:()=>print(),out:()=>{pass='';S=null;draw()},
+const acts={go:b=>{const d=SLDesign.get();SLDesign.colours(d.blue,d.beige);tab=b.dataset.v;draw();scrollTo(0,0)},close:()=>$('#dlg').close(),print:()=>print(),out:()=>{pass='';S=null;draw()},
  reload:async()=>{const r=await call('get');if(r.error)return toast(why(r));draw();toast('Up to date.')},
  addm:()=>ask('Add a manager',nameF(),'Add manager',act('leader_add',nt,'Manager added. Now add their times.')),
  edit:b=>{const l=lead(b);ask('Edit manager',nameF(l),'Save',act('leader',()=>({id:l.id,...nt()}),'Saved.'))},
@@ -141,19 +156,22 @@ const acts={go:b=>{tab=b.dataset.v;draw();scrollTo(0,0)},close:()=>$('#dlg').clo
  dels:b=>{const{l,s}=slotOf(b.dataset.id);ask('Remove this time?',`<p>${esc(l.name)}, ${esc(when(s.at))}</p>`,'Yes, remove',act('slot_del',{id:s.id},'Time removed.'))},
  assign:b=>{const m=mem(b),o=S.leaders.map(l=>[l,l.slots.filter(s=>state(s)==='open')]).filter(x=>x[1].length);if(!o.length)return toast('There are no open times. Add one under Managers and times.');ask(`${m.slot?'Move':'Book for'} ${m.name}`,`<label>Open times<select id="sl" required><option value="">Choose a time</option>${o.map(([l,a])=>`<optgroup label="${esc(l.name)}">${a.map(s=>`<option value="${esc(s.id)}">${esc(when(s.at))}</option>`).join('')}</optgroup>`).join('')}</select></label>`,m.slot?'Move booking':'Book',act('assign',()=>({id:m.id,slot:$('#sl').value}),`Done. Please send ${m.name} an updated calendar invite.`))},
  rel:b=>{const m=mem(b),st=state(slotOf(m.slot).s);ask(`Release ${m.name}'s booking?`,`<p>${st==='up'?'The time opens for others again. Please also cancel the calendar invite.':'This meeting counts in the report. Releasing it removes the meeting and any feedback for good. Use this only if it did not take place.'}</p>`,'Yes, release',act('unbook',{id:m.id},'Booking released.'))},
+ defcol:()=>{for(const k of['blue','beige'])$('#c-'+k).value=$('#p-'+k).value=SLDesign.DEF[k];SLDesign.colours(SLDesign.DEF.blue,SLDesign.DEF.beige);$('#f-col .msg').textContent='Press Save colours to keep these.'},
+ nofont:b=>ask('Remove this font?','<p>The pages go back to the standard font.</p>','Yes, remove',async()=>{const k=b.dataset.id;if(LIVE){const r=await call('font_del',{slot:k});if(r.error)return why(r);await SLDesign.load()}else SLDesign.localSave({fonts:{[k]:null}});draw();toast('Font removed.')}),
  rpin:b=>{const m=mem(b);ask(`Reset PIN for ${m.name}?`,'<p>They then use "First time here" with the same email to set a new PIN. Their booking is kept. Ask them to do it soon, as anyone who knows the email could set it first.</p>','Reset PIN',act('resetpin',{id:m.id},'PIN reset.'))},
  delp:b=>{const m=mem(b);ask(`Delete ${m.name}?`,'<p>This removes their registration, booking and feedback for good.</p>','Yes, delete',act('member_del',{id:m.id},'Deleted.'))},
  copyrep:()=>copy([['Manager','Job title','Times offered','Completed','To come',...QS,'Overall','People who rated'],...stats().map(a=>[a.l.name,a.l.title,a.offered,a.done,a.up,...a.by.map(f1),f1(a.avg),a.n])]),
  copyb:()=>copy([['Name','Email','Manager','Date','Time (Dubai)','Status'],...S.members.map(m=>{const x=m.slot&&slotOf(m.slot);return[m.name,m.email,x?.l.name,x?day(x.s.at):'',x?span(x.s.at):'',ST[x?state(x.s):'none']]})])};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b)});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')q=t.value;else if(t.id==='fm')fm=t.value;else if(t.id==='fs')fs=t.value;else if(t.id==='names'){names=t.checked;const y=scrollY;draw();scrollTo(0,y);$('#names').focus();return}else return;$('#rows').innerHTML=rows()});
+document.addEventListener('input',e=>{const t=e.target,c=/^([pc])-(blue|beige)$/.exec(t.id);if(c){if(c[1]==='p')$('#c-'+c[2]).value=t.value.toUpperCase();else if(tidy(t.value))$('#p-'+c[2]).value=tidy(t.value).toLowerCase();SLDesign.colours(tidy($('#c-blue').value),tidy($('#c-beige').value));return}if(t.id==='q')q=t.value;else if(t.id==='fm')fm=t.value;else if(t.id==='fs')fs=t.value;else if(t.id==='names'){names=t.checked;const y=scrollY;draw();scrollTo(0,y);$('#names').focus();return}else return;$('#rows').innerHTML=rows()});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.p'),say=t=>{const x=f.querySelector('.msg');if(x)x.textContent=t||''};if(b.disabled)return;b.disabled=true;
  try{if(f.id==='f-dlg'){const er=await job();er?say(er):$('#dlg').close()}
  else if(f.id==='f-in'){pass=$('#pass').value.trim();const r=await call('get');r.error?say(why(r)):draw()}
+ else if(f.dataset.font)await saveFont(f,say);else if(f.id==='f-col')await saveCol(f,say);
  else if(f.id==='f-dom'){const r=await call('domain',{domain:$('#dom').value});say(r.error?why(r):'Saved.')}
  else if(f.id==='f-pw'){const n=$('#pw').value.trim();if(n!==$('#pw2').value.trim())return say('The two passcodes are different.');const r=await call('passcode',{new:n});if(r.error)return say(why(r));pass=n;f.reset();say('Passcode changed. Please keep it somewhere safe.')}}finally{b.disabled=false}});
 $('#copy').textContent=`© ${new Date().getFullYear()} Hilton – Confidential & Proprietary`;
-if(LIVE)draw();else call('get').then(draw);
+draw();
 }
 </script>
 </body>

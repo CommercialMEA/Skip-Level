@@ -8,22 +8,22 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-/* Hilton Blue, Off-White, White, Black only. Hilton fonts are used where installed, otherwise the closest free match. */
-:root{color-scheme:light;--b:#002F61;--o:#F0E9E6;--w:#fff;--k:#000;--line:color-mix(in srgb,#002F61 22%,transparent);
+/* Blue, beige and both fonts can be changed in admin.html > Design. Text is #1E1E1E on light and #F1F1F1 on blue. */
+:root{color-scheme:light;--b:#002F61;--o:#F0E9E6;--w:#fff;--k:#1E1E1E;--f:#F1F1F1;--line:color-mix(in srgb,var(--b) 22%,transparent);
 --serif:"Hilton Serif","HiltonSerif",Newsreader,Georgia,serif;--sans:"Hilton Sans","HiltonSans",Mulish,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--o);color:var(--k);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;color:var(--b);text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;color:var(--k);text-wrap:balance}
 h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:22px}p{margin:0}
 .in{width:100%;max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:46px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--b);padding:8px 20px;font-weight:700;transition:transform .2s var(--ease),background .2s}
-button:active{transform:scale(.98)}button.p{background:var(--b);color:var(--w)}button.t{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+button{cursor:pointer;min-height:46px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--k);padding:8px 20px;font-weight:700;transition:transform .2s var(--ease),background .2s}
+button:active{transform:scale(.98)}button.p{background:var(--b);color:var(--f)}button.t{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 button:disabled{cursor:not-allowed;opacity:.55}
 :focus-visible{outline:3px solid var(--b);outline-offset:3px}.blue :focus-visible{outline-color:var(--w)}
-label{display:block;font-weight:700;font-size:14px;color:var(--b)}
+label{display:block;font-weight:700;font-size:14px;color:var(--k)}
 input:not([type=radio]),textarea{width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1px solid var(--b);border-radius:4px;background:var(--w);font-size:16px;font-weight:400;color:var(--k)}
-.msg{font-weight:700;color:var(--b)}.msg:not(:empty){border:1px solid var(--b);border-radius:4px;padding:10px 12px;background:var(--o)}
+.msg{font-weight:700;color:var(--k)}.msg:not(:empty){border:1px solid var(--b);border-radius:4px;padding:10px 12px;background:var(--o)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .rise{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)}
@@ -34,14 +34,14 @@ input:not([type=radio]),textarea{width:100%;min-height:48px;margin-top:4px;paddi
 <body>
 <style>
 #prev{background:var(--w);border-bottom:1px solid var(--line);font-size:14px}#prev .in{padding-block:6px;justify-content:space-between}#prev button{min-height:44px;font-size:14px}
-.bar{background:var(--b);color:var(--w)}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}.bar b{font-family:var(--serif);font-weight:500;font-size:19px}.bar button{color:var(--w)}
+.bar{background:var(--b);color:var(--f)}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}.bar b{font-family:var(--serif);font-weight:500;font-size:19px}.bar button{color:var(--f)}
 </style>
 <div id="prev" hidden><div class="in row"><span><b>Preview.</b> Sample leaders and times. Entries stay on this device only.</span><button class="t" data-a="skip" id="skip" hidden>See it after the meeting</button></div></div>
 <header class="bar"><div class="in"><b>Commercial Services MEA</b><button class="t" data-a="out" id="out" hidden>Sign out</button></div></header>
 <style>
-.hero{background:var(--b);color:var(--w);flex:1;display:grid;align-items:center}
+.hero{background:var(--b);color:var(--f);flex:1;display:grid;align-items:center}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:center;padding-block:clamp(20px,4vw,56px)}
-.hero h1{color:var(--w)}.hero .lead{font-size:18px;margin-top:12px;max-width:44ch}.hero svg{width:100%;height:auto;display:block;margin-top:12px}
+.hero h1{color:var(--f)}.hero .lead{font-size:18px;margin-top:12px;max-width:44ch}.hero svg{width:100%;height:auto;display:block;margin-top:12px}
 .card{background:var(--w);color:var(--k);border-radius:6px;padding:clamp(18px,3vw,32px)}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);margin-bottom:18px}
 .tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;padding-inline:4px}.tabs [aria-selected=true]{border-color:var(--b)}
@@ -59,11 +59,11 @@ form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
 <section class="hero blue" id="auth" hidden><div class="in">
 <div><h1 class="rise">Skip level discussions</h1><p class="lead rise" style="--i:1">Spend one hour, one-to-one, with a leader above your direct manager. Raise a problem, share a suggestion or ask a question.</p>
 <svg viewBox="0 -40 560 460" role="img" aria-label="Three steps labelled You, Your manager and Leader. A speech bubble hops from you to the leader.">
-<path class="arc" d="M100 222C150 -40 330 -60 460 42" fill="none" stroke="#F0E9E6" stroke-width="3" opacity=".55"/>
-<g fill="#fff"><g class="st"><path d="M20 330h160v90H20z" fill="#F0E9E6" opacity=".22"/><circle cx="100" cy="270" r="17"/><path d="M72 330v-12a28 28 0 0 1 56 0v12z"/><text x="100" y="382" text-anchor="middle" font-size="22">You</text></g>
-<g class="st s2"><path d="M200 240h160v180H200z" fill="#F0E9E6" opacity=".22"/><g opacity=".6"><circle cx="280" cy="180" r="17"/><path d="M252 240v-12a28 28 0 0 1 56 0v12z"/></g><text x="280" y="292" text-anchor="middle" font-size="22">Your manager</text></g>
-<g class="st s3"><path d="M380 150h160v270H380z" fill="#F0E9E6"/><circle cx="460" cy="90" r="17"/><path d="M432 150v-12a28 28 0 0 1 56 0v12z"/><text x="460" y="202" text-anchor="middle" font-size="22" fill="#002F61">Leader</text></g></g>
-<g class="bx"><g class="by"><path d="M-30 -24h60a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-20l-10 11-10-11h-20a8 8 0 0 1-8-8v-24a8 8 0 0 1 8-8z" fill="#F0E9E6"/><path d="M-22-10h44M-22 2h28" stroke="#002F61" stroke-width="4" stroke-linecap="round"/></g></g>
+<path class="arc" d="M100 222C150 -40 330 -60 460 42" fill="none" stroke="var(--o)" stroke-width="3" opacity=".55"/>
+<g fill="#fff"><g class="st"><path d="M20 330h160v90H20z" fill="var(--o)" opacity=".22"/><circle cx="100" cy="270" r="17"/><path d="M72 330v-12a28 28 0 0 1 56 0v12z"/><text x="100" y="382" text-anchor="middle" font-size="22" fill="var(--f)">You</text></g>
+<g class="st s2"><path d="M200 240h160v180H200z" fill="var(--o)" opacity=".22"/><g opacity=".6"><circle cx="280" cy="180" r="17"/><path d="M252 240v-12a28 28 0 0 1 56 0v12z"/></g><text x="280" y="292" text-anchor="middle" font-size="22" fill="var(--f)">Your manager</text></g>
+<g class="st s3"><path d="M380 150h160v270H380z" fill="var(--o)"/><circle cx="460" cy="90" r="17"/><path d="M432 150v-12a28 28 0 0 1 56 0v12z"/><text x="460" y="202" text-anchor="middle" font-size="22" fill="var(--k)">Leader</text></g></g>
+<g class="bx"><g class="by"><path d="M-30 -24h60a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-20l-10 11-10-11h-20a8 8 0 0 1-8-8v-24a8 8 0 0 1 8-8z" fill="var(--o)"/><path d="M-22-10h44M-22 2h28" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/></g></g>
 </svg></div>
 <div class="card rise" style="--i:2"><div class="tabs" role="tablist"><button role="tab" data-a="tab" data-v="reg" id="t-reg">First time here</button><button role="tab" data-a="tab" data-v="log" id="t-log">I have a PIN</button></div>
 <form id="f-reg"><label>Full name<input id="r-name" autocomplete="name" maxlength="80" required></label><label>Work email<input id="r-email" type="email" autocomplete="email" required></label>
@@ -76,9 +76,9 @@ form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
 main{flex:1;padding-block:clamp(24px,4vw,56px)}main .top{display:grid;gap:10px;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .lead-c{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:6px;background:var(--w);border-color:transparent;padding:18px;font-weight:400;color:var(--k);transition:transform .35s var(--ease),background .25s,color .25s}
-.lead-c strong{font:500 21px/1.15 var(--serif);color:var(--b)}.lead-c .n{margin-top:auto;padding-top:10px;font-weight:700;color:var(--b);font-size:14px}
-.lead-c i{font:500 20px/52px var(--serif);width:52px;height:52px;border-radius:50%;background:var(--b);color:var(--w);text-align:center;margin-bottom:8px;transition:inherit}
-@media(hover:hover){.lead-c:not(:disabled):hover{transform:translateY(-6px);background:var(--b);color:var(--w)}.lead-c:not(:disabled):hover :is(strong,.n){color:var(--w)}.lead-c:not(:disabled):hover i{background:var(--o);color:var(--b)}}
+.lead-c strong{font:500 21px/1.15 var(--serif);color:var(--k)}.lead-c .n{margin-top:auto;padding-top:10px;font-weight:700;color:var(--k);font-size:14px}
+.lead-c i{font:500 20px/52px var(--serif);width:52px;height:52px;border-radius:50%;background:var(--b);color:var(--f);text-align:center;margin-bottom:8px;transition:inherit}
+@media(hover:hover){.lead-c:not(:disabled):hover{transform:translateY(-6px);background:var(--b);color:var(--f)}.lead-c:not(:disabled):hover :is(strong,.n){color:var(--f)}.lead-c:not(:disabled):hover i{background:var(--o);color:var(--k)}}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr);gap:10px}.lead-c{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:0;padding:14px}.lead-c i{grid-row:1/4;margin:0;align-self:center}.lead-c .n{padding-top:2px}}
 dialog{border:0;padding:0;border-radius:8px;width:min(480px,calc(100% - 32px));max-height:88dvh;color:var(--k);background:var(--w)}dialog[open]{animation:rise .45s var(--ease)}dialog::backdrop{background:color-mix(in srgb,var(--b) 70%,transparent)}
@@ -86,24 +86,25 @@ dialog>div{padding:24px;display:grid;gap:16px}
 @media(max-width:520px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0}dialog>div{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
 .slot{display:flex;align-items:center;gap:14px;border:1px solid var(--b);border-radius:6px;padding:12px 14px;cursor:pointer;font-weight:400;font-size:16px;color:var(--k);transition:background .2s,color .2s}
 .slot b{display:block}.slot em{margin-inline-start:auto;font-style:normal;font-size:14px}.slot input{width:20px;height:20px;accent-color:var(--b);flex:none;margin:0}
-.slot:has(:checked){background:var(--b);color:var(--w)}.slot:has(:checked) input{accent-color:var(--w)}.slot:has(:disabled){cursor:not-allowed;border-style:dashed;border-color:var(--line);background:var(--o)}
+.slot:has(:checked){background:var(--b);color:var(--f)}.slot:has(:checked) input{accent-color:var(--w)}.slot:has(:disabled){cursor:not-allowed;border-style:dashed;border-color:var(--line);background:var(--o)}
 .slot:has(:focus-visible){outline:3px solid var(--b);outline-offset:2px}
-.tick{background:var(--b);color:var(--w);border-radius:8px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);overflow:hidden;animation:settle .8s var(--ease)}
+.tick{background:var(--b);color:var(--f);border-radius:8px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);overflow:hidden;animation:settle .8s var(--ease)}
 @keyframes settle{0%{opacity:0;transform:translateY(-26px) rotate(-1.5deg)}60%{transform:translateY(4px) rotate(.3deg)}}
-.tick .d{background:var(--w);color:var(--b);padding:28px clamp(22px,5vw,56px);text-align:center;display:grid;align-content:center;border-inline-end:3px dotted var(--b);font-weight:700}.tick .d span{font:500 clamp(64px,10vw,104px)/1 var(--serif)}
-.tick .x{padding:clamp(20px,4vw,44px);display:grid;gap:10px;align-content:center}.tick h2,.tick h3{color:var(--w)}
+.tick .d{background:var(--w);color:var(--k);padding:28px clamp(22px,5vw,56px);text-align:center;display:grid;align-content:center;border-inline-end:3px dotted var(--b);font-weight:700}.tick .d span{font:500 clamp(64px,10vw,104px)/1 var(--serif)}
+.tick .x{padding:clamp(20px,4vw,44px);display:grid;gap:10px;align-content:center}.tick h2,.tick h3{color:var(--f)}
 .acts{margin-block:16px 28px}
 @media(max-width:560px){.tick{grid-template-columns:minmax(0,1fr)}.tick .d{border:0;border-bottom:3px dotted var(--b);padding:16px}}
-.fb{display:grid;gap:18px;max-width:720px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;border-bottom:1px solid var(--line);padding-bottom:12px}legend{float:inline-start;flex:1 1 220px;padding:0;font-weight:700;color:var(--b)}
+.fb{display:grid;gap:18px;max-width:720px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;border-bottom:1px solid var(--line);padding-bottom:12px}legend{float:inline-start;flex:1 1 220px;padding:0;font-weight:700;color:var(--k)}
 .stars{display:flex}.stars label{position:relative;width:46px;height:46px;display:grid;place-items:center;cursor:pointer}.stars input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.stars svg{width:32px;fill:none;stroke:var(--b);stroke-width:1.5;transition:fill .15s,transform .35s var(--ease)}.stars .on svg{fill:var(--b);transform:scale(1.1)}.stars :focus-visible+svg{outline:3px solid var(--b);border-radius:4px}
 </style>
 <main class="in" id="team" hidden></main>
 <dialog id="dlg" aria-labelledby="d-h"><div id="d-in"></div></dialog>
 <style>
-footer{background:var(--b);color:var(--w);font-size:14px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding-block:8px}
+footer{background:var(--b);color:var(--f);font-size:14px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding-block:8px}
 </style>
 <footer class="blue"><div class="in"><span id="copy"></span></div></footer>
 <script src="config.js"></script>
+<script src="brand.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
