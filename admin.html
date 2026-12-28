@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skip level admin</title>
+<meta name="claude:search" content="Admin page for skip level discussions. The administrator adds managers, adds or changes their times, moves or releases bookings, resets PINs and reads a report on who held the most meetings and who was rated highest. Navy and off-white with bar charts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Hilton Blue, Off-White, White, Black. The turquoise tint is from the secondary palette and used in charts only. */
+:root{color-scheme:light;--b:#002F61;--o:#F0E9E6;--w:#fff;--k:#000;--t:#799CB6;--line:color-mix(in srgb,#002F61 22%,transparent);
+--serif:"Hilton Serif","HiltonSerif",Newsreader,Georgia,serif;--sans:"Hilton Sans","HiltonSans",Mulish,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--o);color:var(--k);font:16px/1.5 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;color:var(--b);text-wrap:balance}h1{font-size:clamp(32px,5vw,44px)}h2{font-size:26px}h3{font-size:21px}p{margin:0}
+.in{width:100%;max-width:1220px;margin-inline:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--b);padding:6px 16px;font-weight:700;font-size:15px;transition:transform .2s var(--ease)}button:active{transform:scale(.98)}
+button.p{background:var(--b);color:var(--w)}button.t{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}header :focus-visible{outline-color:var(--w)}
+label{display:block;font-weight:700;font-size:14px;color:var(--b)}
+input:not([type=checkbox]),select{width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--b);border-radius:4px;background:var(--w);font-size:16px;font-weight:400;color:var(--k)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--b)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.small{font-size:14px}[hidden]{display:none!important}
+.card{background:var(--w);border-radius:6px;padding:clamp(16px,2.4vw,26px)}
+form{display:grid;gap:14px}.msg:not(:empty){font-weight:700;color:var(--b);border:1px solid var(--b);border-radius:4px;padding:10px 12px;background:var(--o)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}.rise>*{animation:rise .6s var(--ease) backwards}.rise>:nth-child(2){animation-delay:.06s}.rise>:nth-child(3){animation-delay:.12s}.rise>:nth-child(n+4){animation-delay:.18s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--b);color:var(--w)}header .in{padding-top:18px}header b{font:500 21px var(--serif)}header button{color:var(--w)}
+nav{display:flex;overflow-x:auto;margin-top:8px}nav button{border:0;border-radius:0;border-bottom:4px solid transparent;flex:none;padding-inline:14px;min-height:48px}nav button:first-child{margin-inline-start:-14px}nav [aria-current=page]{border-color:var(--o)}
+main{flex:1;padding-block:clamp(22px,3vw,44px)}main>*+*{margin-top:18px}
+#prev{background:var(--w);border-bottom:1px solid var(--line);font-size:14px;padding-block:8px}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:560px;background:var(--b);color:var(--w);border:2px solid var(--w);border-radius:6px;padding:14px 18px;font-weight:700;z-index:9}#toast:empty{display:none}
+.best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.best>div{background:var(--b);color:var(--w);border-radius:6px;padding:clamp(18px,3vw,34px);display:grid;gap:6px;align-content:start}.best h2{color:var(--w);font-size:clamp(28px,4vw,42px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--w);border-radius:6px;padding:18px clamp(16px,2.4vw,26px)}.figs b{display:block;font:500 34px/1.1 var(--serif);color:var(--b)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bar>:last-child{white-space:nowrap}.bars{display:grid;gap:12px;margin-top:16px}.bar{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr) 118px;gap:12px;align-items:center;font-size:15px}.bar span:first-child{overflow-wrap:anywhere}
+.trk{display:flex;gap:2px;height:18px;border-inline-start:1px solid var(--b)}.trk i{background:var(--b);animation:grow .9s var(--ease) backwards;transform-origin:left}.trk i.u{background:var(--t)}.trk i:last-child{border-radius:0 4px 4px 0}@keyframes grow{from{transform:scaleX(0)}}
+.key{display:flex;gap:16px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--b);margin-inline-end:6px}.key .u{background:var(--t)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--w)}th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}thead th{background:var(--b);color:var(--w);font-size:14px;vertical-align:bottom;overflow-wrap:normal}td:first-child{min-width:120px}.num{text-align:end;font-variant-numeric:tabular-nums}
+blockquote{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}blockquote:last-child{border:0}
+.mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:start}.mgr ul{list-style:none;margin:14px 0;padding:0}.mgr li{border-top:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px}.mgr li button{padding-inline:8px}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+dialog{border:0;border-radius:8px;padding:24px;width:min(480px,calc(100% - 32px));color:var(--k);background:var(--w)}dialog[open]{animation:rise .4s var(--ease)}dialog::backdrop{background:color-mix(in srgb,var(--b) 70%,transparent)}
+footer{background:var(--b);color:var(--w);font-size:14px;padding-block:16px}
+@media(max-width:820px){.best,.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:minmax(0,1fr)}
+table.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:8px solid var(--o)}.stack td{border:0;padding:3px 0;display:flex;gap:10px;text-align:start}.stack td::before{content:attr(data-l);flex:0 0 42%;max-width:150px;font-weight:700;color:var(--b)}
+.bar{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bar .trk{grid-column:1/-1;grid-row:2}}
+@media print{header nav,header button,#prev,.noprint,#toast{display:none!important}body,.card{background:#fff}.card,.best>div,tr,blockquote{break-inside:avoid}*{animation:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="prev" hidden><div class="in"><b>Preview.</b> Made-up managers, bookings and feedback, shown as if today were 27 January 2027. Try anything: changes reset when you reload.</div></div>
+<header><div class="in"><div class="row sp"><b>Skip level admin</b><span class="row" id="top" hidden><button class="t" data-a="reload">Refresh</button><button class="t" data-a="out" id="out">Sign out</button></span></div>
+<nav id="nav" aria-label="Sections" hidden><button data-a="go" data-v="report">Report</button><button data-a="go" data-v="managers">Managers</button><button data-a="go" data-v="bookings">Bookings</button><button data-a="go" data-v="settings">Settings</button></nav><div id="pad" style="height:18px"></div></div></header>
+<main class="in" id="m"></main>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="dh"><form id="f-dlg"></form></dialog>
+<footer><div class="in" id="copy"></div></footer>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=window.SKIP_LEVEL||{},LIVE=!!(cfg.url&&cfg.key),H=36e5,ms=t=>+new Date(t);
+const QS=['Open to listening','Receptive to suggestions','Made me feel comfortable'];
+const fmt=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',...o}).format(new Date(t));
+const day=t=>fmt(t,{weekday:'short',day:'numeric',month:'short'}),hm=t=>fmt(t,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),span=t=>hm(t)+' to '+hm(ms(t)+H),when=t=>day(t)+', '+span(t);
+const E={badpass:'That passcode is not right.',locked:'Too many wrong tries. Please wait 15 minutes, then try again.',net:'The page could not reach the server. Please check your connection and try again.',name:'Please enter a name.',past:'Please choose a date and time in the future.',started:'That meeting has already started, so it cannot be moved.',taken:'That time has just been taken. Please choose another.',booked:'There is a booking on this. Move or release the booking first.',dup:'This manager already has that time.',short:'The new passcode needs at least 10 characters.'};
+const why=r=>E[r.error]||'Something went wrong. Please try again.';
+
+/* ---- Preview data: made up, kept in memory only ---- */
+let D;const NOW0=ms('2027-01-27T09:00:00+04:00'),T0=Date.now(),now=()=>LIVE?ms(S.now)+Date.now()-S.got:NOW0+Date.now()-T0;
+const seed=()=>{const t=(d,h)=>new Date(`2027-01-${d}T${h}:00+04:00`).toISOString(),days=[[14,20,28],[14,19,25],[18,21,28],[15,20,29],[18,22,26],[19,25,28],[21,26,29],[15,22,28]],hrs=['10:00','14:00','11:00'];
+ const leaders=days.map((d,i)=>({id:i+1,name:'Manager '+(i+1),title:'Job title',slots:d.map((x,j)=>({id:`s${i+1}${j+1}`,at:t(x,hrs[(i+j)%3])}))}));
+ const B=[['s11',5,5,4,'Listened carefully and wrote my idea down.'],['s12',4,5,5,''],['s13'],['s21',5,5,5,'I felt comfortable from the first minute.'],['s22',5,4,5,''],['s23',5,5,5,'Gave me two clear next steps.'],['s31',3,4,4,'Useful, but we ran out of time.'],['s32'],['s41',4,3,4,''],['s51',4,4,5,''],['s52',4,4,3,'Good talk. I would like a follow-up.'],['s63'],['s61',5,4,4,''],['s81',3,3,4,''],[null],[null]];
+ return{domain:'hilton.com',leaders,members:B.map(([slot,r1,r2,r3,note],i)=>({id:'m'+i,name:'Team member '+(i+1),email:`team.member${i+1}@hilton.com`,nopin:false,slot,r1,r2,r3,note,sent:!!r1}))}};
+const mock=(f,p)=>{D=D||seed();const L=D.leaders,M=D.members,l=L.find(x=>x.id==p.id),m=M.find(x=>x.id===p.id),find=id=>{for(const q of L)for(const s of q.slots)if(s.id===id)return{q,s}},on=id=>M.find(x=>x.slot===id),t=find(p.id),n=now(),dup=(q,id)=>q.slots.some(s=>s.id!==id&&ms(s.at)===ms(p.at));
+ if(/^leader(_add)?$/.test(f)&&p.name.trim().length<2)return{error:'name'};if(/^slot_(add|move)$/.test(f)&&!(p.at&&ms(p.at)>n))return{error:'past'};
+ if(f==='leader_add')L.push({id:Math.max(0,...L.map(x=>x.id))+1,name:p.name.trim(),title:p.title.trim(),slots:[]});
+ if(f==='leader')Object.assign(l,{name:p.name.trim(),title:p.title.trim()});
+ if(f==='leader_del'){if(l.slots.some(s=>on(s.id)))return{error:'booked'};L.splice(L.indexOf(l),1)}
+ if(f==='slot_add'){if(dup(l))return{error:'dup'};l.slots.push({id:'n'+Math.random(),at:p.at})}
+ if(f==='slot_move'){if(on(p.id)&&ms(t.s.at)<=n)return{error:'started'};if(dup(t.q,p.id))return{error:'dup'};t.s.at=p.at}
+ if(f==='slot_del'){if(on(p.id))return{error:'booked'};t.q.slots.splice(t.q.slots.indexOf(t.s),1)}
+ if(f==='assign'){if(m.slot&&ms(find(m.slot).s.at)<=n)return{error:'started'};if(!find(p.slot)||on(p.slot)||ms(find(p.slot).s.at)<=n)return{error:'taken'};m.slot=p.slot}
+ if(f==='unbook')Object.assign(m,{slot:null,r1:null,r2:null,r3:null,note:null,sent:false});if(f==='member_del')M.splice(M.indexOf(m),1);if(f==='resetpin')m.nopin=true;if(f==='domain')D.domain=p.domain.trim().replace(/^@/,'').toLowerCase();if(f==='passcode'&&p.new.length<10)return{error:'short'};
+ for(const q of L)q.slots.sort((a,b)=>ms(a.at)-ms(b.at));return{...D,now:n}};
+
+let pass='',S=null,tab='report',names=false,q='',fm='',fs='',job=null,tt;
+const call=async(f,p={})=>{let r;if(!LIVE)r=JSON.parse(JSON.stringify(mock(f,p)));else try{const x=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/sl_admin',{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify({p_pass:pass,p_action:f,p}),signal:AbortSignal.timeout(15000)});r=x.ok?await x.json():{error:'net'}}catch{r={error:'net'}}
+ if(!r.error){r.got=Date.now();S=r}return r};
+const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',7000)};
+const slotOf=id=>{for(const l of S.leaders)for(const s of l.slots)if(s.id===id)return{l,s}},who=id=>S.members.find(m=>m.slot===id);
+const state=s=>{const m=who(s.id),n=now(),t=ms(s.at);return m?t+H<=n?'done':t<=n?'live':'up':t<=n?'past':'open'};
+
+/* ---- Report ---- */
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,f1=v=>v==null?'None yet':v.toFixed(1);
+const stats=()=>S.leaders.map(l=>{const st=l.slots.map(state),F=l.slots.map(s=>who(s.id)).filter(m=>m?.sent),c=k=>F.map(m=>m[k]).filter(Boolean),R=['r1','r2','r3'].map(c);
+ return{l,offered:st.length,done:st.filter(x=>x==='done').length,up:st.filter(x=>x==='up'||x==='live').length,by:R.map(mean),avg:mean(R.flat()),n:F.filter(m=>m.r1||m.r2||m.r3).length,F}});
+const ppl=n=>n===1?'1 person':n+' people',list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const report=()=>{const A=stats(),sum=k=>A.reduce((n,a)=>n+a[k],0),done=sum('done'),up=sum('up'),max=Math.max(0,...A.map(a=>a.done)),bk=Math.max(0,...A.map(a=>a.up)),rated=A.filter(a=>a.n),r=v=>Math.round(v*100),top=Math.max(0,...rated.map(a=>r(a.avg))),hi=rated.filter(a=>r(a.avg)===top),
+ most=A.filter(a=>max?a.done===max:a.up===bk),fb=S.members.filter(m=>m.sent).length,W=Math.max(1,...A.map(a=>a.done+a.up)),byM=[...A].sort((a,b)=>b.done-a.done||b.up-a.up||a.l.id-b.l.id),byR=[...rated].sort((a,b)=>b.avg-a.avg||b.n-a.n),all=mean(S.members.flatMap(m=>[m.r1,m.r2,m.r3]).filter(Boolean)),C=A.flatMap(a=>a.F.filter(m=>m.note).map(m=>({a,m})));
+ return`<div class="row sp"><h1>Report</h1><span class="row noprint"><button data-a="copyrep">Copy table for Excel</button>${LIVE?'<button data-a="print">Print or save as PDF</button>':''}</span></div>
+ <div class="best rise"><div><p>${max?'Most meetings held':'Most meetings booked'}</p><h2>${max||bk?esc(list(most.map(a=>a.l.name))):'No bookings yet'}</h2><p>${max?`${max} completed${most.length>1?' each':''}`:bk?`${bk} coming up${most.length>1?' each':''}. None completed yet.`:'This fills in as the team books.'}</p></div>
+ <div><p>Highest average rating</p><h2>${hi.length?esc(list(hi.map(a=>a.l.name))):'No ratings yet'}</h2><p>${hi.length?`${f1(hi[0].avg)} out of 5, from ${hi.length>1?list(hi.map(a=>ppl(a.n))):ppl(hi[0].n)}`:'Ratings open once meetings finish.'}</p></div></div>
+ <div class="figs"><div><b>${done}</b>meetings completed</div><div><b>${up}</b>still to come</div><div><b>${fb}${done?` of ${done}`:''}</b>left feedback</div><div><b>${all==null?'None yet':f1(all)}</b>average rating out of 5</div></div>
+ <div class="cols"><section class="card"><h2>Meetings per manager</h2><div class="key"><span><i></i>Completed</span><span><i class="u"></i>Still to come</span></div><div class="bars">${byM.map(a=>`<div class="bar" title="${esc(a.l.name)}: ${a.done} completed, ${a.up} to come, ${a.offered} times offered"><span>${esc(a.l.name)}</span><span class="trk">${a.done?`<i style="width:${a.done/W*100}%"></i>`:''}${a.up?`<i class="u" style="width:${a.up/W*100}%"></i>`:''}</span><span>${a.done+a.up?`${a.done} + ${a.up}`:'None'}</span></div>`).join('')}</div></section>
+ <section class="card"><h2>Average rating per manager</h2><p class="small" style="margin-top:8px">Out of 5, across all three questions</p><div class="bars">${byR.map(a=>`<div class="bar" title="${esc(a.l.name)}: ${a.avg.toFixed(2)} out of 5 from ${ppl(a.n)}"><span>${esc(a.l.name)}</span><span class="trk"><i style="width:${a.avg*20}%"></i></span><span><b>${f1(a.avg)}</b> (${ppl(a.n)})</span></div>`).join('')||'<p>No ratings yet.</p>'}</div>${rated.length?'<p class="small" style="margin-top:14px">Each average comes from only a few people, so treat small gaps as a tie.</p>':''}</section></div>
+ <section><h2 style="margin-bottom:12px">All managers in detail</h2><table class="stack"><thead><tr><th>Manager</th>${['Times offered','Completed','To come',...QS,'Overall','People who rated'].map(x=>`<th class="num">${x}</th>`).join('')}</tr></thead><tbody>${byM.map(a=>`<tr><td data-l="Manager"><b>${esc(a.l.name)}</b></td>${[['Times offered',a.offered],['Completed',a.done],['To come',a.up],...QS.map((x,i)=>[x,f1(a.by[i])]),['Overall',f1(a.avg)],['People who rated',a.n]].map(([k,v])=>`<td class="num" data-l="${k}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
+ <section class="card"><div class="row sp"><h2>Written comments</h2><label class="chk noprint"><input type="checkbox" id="names" ${names?'checked':''}>Show team member names</label></div>${C.map(({a,m})=>`<blockquote>${esc(m.note)}<p class="small"><b>About ${esc(a.l.name)}</b>${names?', from '+esc(m.name):''}</p></blockquote>`).join('')||'<p style="margin-top:10px">No comments yet.</p>'}<p class="small" style="margin-top:12px">Hide names before you share this report. With so few meetings, a manager may still guess who wrote a comment.</p></section>`};
+
+/* ---- Managers, bookings, settings ---- */
+const LAB={open:'Open',past:'Passed, not booked',up:'Booked: ',live:'Happening now: ',done:'Completed: '};
+const managers=()=>`<div class="row sp"><h1>Managers and times</h1><button class="p" data-a="addm">Add a manager</button></div><p>All times are Dubai time and each meeting lasts one hour. A manager with no times stays hidden from the team.</p>
+ <div class="mgr rise">${S.leaders.map(l=>`<section class="card"><h2>${esc(l.name)}</h2><p>${esc(l.title||'No job title yet')}</p><ul>${l.slots.map(s=>{const st=state(s),m=who(s.id);return`<li><span><b>${esc(day(s.at))}</b>, ${esc(span(s.at))}<br><span class="small">${LAB[st]}${esc(m?.name||'')}</span></span><span>${st==='open'||st==='up'||st==='past'?`<button class="t" data-a="move" data-id="${esc(s.id)}">Change</button>`:''}${m?'':`<button class="t" data-a="dels" data-id="${esc(s.id)}">Remove</button>`}</span></li>`}).join('')||'<li>No times yet</li>'}</ul><div class="row"><button data-a="adds" data-id="${esc(l.id)}">Add a time</button><button class="t" data-a="edit" data-id="${esc(l.id)}">Edit name</button>${l.slots.some(s=>who(s.id))?'':`<button class="t" data-a="delm" data-id="${esc(l.id)}">Remove</button>`}</div></section>`).join('')}</div>`;
+const ST={none:'Not booked',up:'Coming up',live:'Happening now',done:'Completed'};
+const rows=()=>{const R=S.members.map(m=>{const x=m.slot&&slotOf(m.slot);return{m,x,st:x?state(x.s):'none'}}).filter(({m,x,st})=>(!q||(m.name+' '+m.email).toLowerCase().includes(q.toLowerCase()))&&(!fm||x?.l.id==fm)&&(!fs||st===fs)).sort((a,b)=>(a.x?ms(a.x.s.at):9e15)-(b.x?ms(b.x.s.at):9e15));
+ return R.length?`<table class="stack"><thead><tr><th>Team member</th><th>Manager</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody>${R.map(({m,x,st})=>`<tr><td data-l="Team member"><span><b>${esc(m.name)}</b><br><span class="small">${esc(m.email)}</span></span></td><td data-l="Manager">${x?esc(x.l.name):'None'}</td><td data-l="Time">${x?esc(when(x.s.at)):'None'}</td><td data-l="Status">${ST[st]}${m.nopin?', needs a new PIN':''}</td><td data-l="Actions"><span class="row" style="gap:0 4px">${st==='none'||st==='up'?`<button class="t" data-a="assign" data-id="${esc(m.id)}">${x?'Move':'Book a time'}</button>`:''}${x?`<button class="t" data-a="rel" data-id="${esc(m.id)}">Release</button>`:''}${m.nopin?'':`<button class="t" data-a="rpin" data-id="${esc(m.id)}">Reset PIN</button>`}<button class="t" data-a="delp" data-id="${esc(m.id)}">Delete</button></span></td></tr>`).join('')}</tbody></table>`:`<p class="card">${S.members.length?'Nobody matches this search.':'Nobody has registered yet. Bookings will appear here.'}</p>`};
+const bookings=()=>`<div class="row sp"><h1>Bookings</h1><button data-a="copyb">Copy list for Excel</button></div><div class="tools"><label>Search name or email<input id="q" type="search" value="${esc(q)}"></label><label>Manager<select id="fm"><option value="">All managers</option>${S.leaders.map(l=>`<option value="${esc(l.id)}" ${fm==l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><label>Status<select id="fs"><option value="">All</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${fs===k?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="rows">${rows()}</div>`;
+const settings=()=>`<h1>Settings</h1><div class="cols"><form class="card" id="f-dom"><h2>Who can register</h2><label>Email must end in @<input id="dom" value="${esc(S.domain)}"></label><p class="small">Leave empty to allow any email address.</p><p class="msg" role="status"></p><div><button class="p">Save</button></div></form>
+ <form class="card" id="f-pw"><h2>Change admin passcode</h2><label>New passcode<input id="pw" type="password" autocomplete="new-password" minlength="10" required></label><label>Repeat new passcode<input id="pw2" type="password" autocomplete="new-password" required></label><p class="small">At least 10 characters. Anyone with it can see all bookings and feedback.</p><p class="msg" role="status"></p><div><button class="p">Change passcode</button></div></form></div>`;
+const draw=()=>{$('#prev').hidden=LIVE;$('#out').hidden=!LIVE;$('#nav').hidden=$('#top').hidden=!S;$('#pad').hidden=!!S;
+ if(!S){$('#m').innerHTML=`<form id="f-in" class="card" style="max-width:440px;margin:5vh auto"><h1>Admin sign in</h1><label>Passcode<input id="pass" type="password" autocomplete="current-password" required></label><p class="msg" role="alert"></p><button class="p">Sign in</button></form>`;return}
+ document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#m').innerHTML={report,managers,bookings,settings}[tab]()};
+
+/* ---- Actions ---- */
+const ask=(title,body,label,run)=>{job=run;$('#f-dlg').innerHTML=`<h2 id="dh">${esc(title)}</h2>${body}<p class="msg" role="alert"></p><div class="row"><button class="p">${esc(label)}</button><button type="button" class="t" data-a="close">Cancel</button></div>`;$('#dlg').showModal()};
+const act=(f,p,ok)=>async()=>{const r=await call(f,typeof p==='function'?p():p);if(r.error)return why(r);draw();toast(typeof ok==='function'?ok():ok)};
+const iso=()=>$('#at').value?new Date($('#at').value+':00+04:00').toISOString():'',local=t=>new Date(ms(t)+4*H).toISOString().slice(0,16);
+const atField=v=>`<label>Date and time (Dubai)<input id="at" type="datetime-local" value="${v}" min="${local(now())}" required></label>`,nameF=l=>`<label>Name<input id="nm" value="${esc(l?.name)}" maxlength="80" required></label><label>Job title<input id="jt" value="${esc(l?.title)}" maxlength="120"></label>`,nt=()=>({name:$('#nm').value,title:$('#jt').value});
+const lead=b=>S.leaders.find(l=>l.id==b.dataset.id),mem=b=>S.members.find(m=>m.id===b.dataset.id);
+const copy=async R=>{const c=v=>{v=String(v??'').replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(v)?"'"+v:v};try{await navigator.clipboard.writeText(R.map(r=>r.map(c).join('\t')).join('\n'));toast('Copied. Paste it into Excel.')}catch{toast('This browser blocked copying. Please try on a computer.')}};
+const acts={go:b=>{tab=b.dataset.v;draw();scrollTo(0,0)},close:()=>$('#dlg').close(),print:()=>print(),out:()=>{pass='';S=null;draw()},
+ reload:async()=>{const r=await call('get');if(r.error)return toast(why(r));draw();toast('Up to date.')},
+ addm:()=>ask('Add a manager',nameF(),'Add manager',act('leader_add',nt,'Manager added. Now add their times.')),
+ edit:b=>{const l=lead(b);ask('Edit manager',nameF(l),'Save',act('leader',()=>({id:l.id,...nt()}),'Saved.'))},
+ delm:b=>{const l=lead(b);ask(`Remove ${l.name}?`,'<p>Their open times are removed too.</p>','Yes, remove',act('leader_del',{id:l.id},'Manager removed.'))},
+ adds:b=>{const l=lead(b);ask(`Add a time for ${l.name}`,atField(''),'Add time',act('slot_add',()=>({id:l.id,at:iso()}),'Time added. The team can book it now.'))},
+ move:b=>{const{l,s}=slotOf(b.dataset.id),m=who(s.id);ask(`Change time for ${l.name}`,`<p>Now: ${esc(when(s.at))}</p>${m?`<p><b>${esc(m.name)} has booked this.</b> Their booking moves to the new time. Please check with them first.</p>`:''}${atField(local(s.at))}`,'Save new time',act('slot_move',()=>({id:s.id,at:iso()}),m?`Changed. Please update the calendar invite for ${m.name}.`:'Time changed.'))},
+ dels:b=>{const{l,s}=slotOf(b.dataset.id);ask('Remove this time?',`<p>${esc(l.name)}, ${esc(when(s.at))}</p>`,'Yes, remove',act('slot_del',{id:s.id},'Time removed.'))},
+ assign:b=>{const m=mem(b),o=S.leaders.map(l=>[l,l.slots.filter(s=>state(s)==='open')]).filter(x=>x[1].length);if(!o.length)return toast('There are no open times. Add one under Managers and times.');ask(`${m.slot?'Move':'Book for'} ${m.name}`,`<label>Open times<select id="sl" required><option value="">Choose a time</option>${o.map(([l,a])=>`<optgroup label="${esc(l.name)}">${a.map(s=>`<option value="${esc(s.id)}">${esc(when(s.at))}</option>`).join('')}</optgroup>`).join('')}</select></label>`,m.slot?'Move booking':'Book',act('assign',()=>({id:m.id,slot:$('#sl').value}),`Done. Please send ${m.name} an updated calendar invite.`))},
+ rel:b=>{const m=mem(b),st=state(slotOf(m.slot).s);ask(`Release ${m.name}'s booking?`,`<p>${st==='up'?'The time opens for others again. Please also cancel the calendar invite.':'This meeting counts in the report. Releasing it removes the meeting and any feedback for good. Use this only if it did not take place.'}</p>`,'Yes, release',act('unbook',{id:m.id},'Booking released.'))},
+ rpin:b=>{const m=mem(b);ask(`Reset PIN for ${m.name}?`,'<p>They then use "First time here" with the same email to set a new PIN. Their booking is kept. Ask them to do it soon, as anyone who knows the email could set it first.</p>','Reset PIN',act('resetpin',{id:m.id},'PIN reset.'))},
+ delp:b=>{const m=mem(b);ask(`Delete ${m.name}?`,'<p>This removes their registration, booking and feedback for good.</p>','Yes, delete',act('member_del',{id:m.id},'Deleted.'))},
+ copyrep:()=>copy([['Manager','Job title','Times offered','Completed','To come',...QS,'Overall','People who rated'],...stats().map(a=>[a.l.name,a.l.title,a.offered,a.done,a.up,...a.by.map(f1),f1(a.avg),a.n])]),
+ copyb:()=>copy([['Name','Email','Manager','Date','Time (Dubai)','Status'],...S.members.map(m=>{const x=m.slot&&slotOf(m.slot);return[m.name,m.email,x?.l.name,x?day(x.s.at):'',x?span(x.s.at):'',ST[x?state(x.s):'none']]})])};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')q=t.value;else if(t.id==='fm')fm=t.value;else if(t.id==='fs')fs=t.value;else if(t.id==='names'){names=t.checked;const y=scrollY;draw();scrollTo(0,y);$('#names').focus();return}else return;$('#rows').innerHTML=rows()});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.p'),say=t=>{const x=f.querySelector('.msg');if(x)x.textContent=t||''};if(b.disabled)return;b.disabled=true;
+ try{if(f.id==='f-dlg'){const er=await job();er?say(er):$('#dlg').close()}
+ else if(f.id==='f-in'){pass=$('#pass').value.trim();const r=await call('get');r.error?say(why(r)):draw()}
+ else if(f.id==='f-dom'){const r=await call('domain',{domain:$('#dom').value});say(r.error?why(r):'Saved.')}
+ else if(f.id==='f-pw'){const n=$('#pw').value.trim();if(n!==$('#pw2').value.trim())return say('The two passcodes are different.');const r=await call('passcode',{new:n});if(r.error)return say(why(r));pass=n;f.reset();say('Passcode changed. Please keep it somewhere safe.')}}finally{b.disabled=false}});
+$('#copy').textContent=`© ${new Date().getFullYear()} Hilton – Confidential & Proprietary`;
+if(LIVE)draw();else call('get').then(draw);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skip level discussions</title>
+<meta name="claude:search" content="A booking page for skip level discussions. Team members register, set a four-digit PIN, choose one of eight leaders and reserve an open one-hour time, then can leave optional star ratings afterwards. Navy and off-white, with an animated staircase illustration.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Hilton Blue, Off-White, White, Black only. Hilton fonts are used where installed, otherwise the closest free match. */
+:root{color-scheme:light;--b:#002F61;--o:#F0E9E6;--w:#fff;--k:#000;--line:color-mix(in srgb,#002F61 22%,transparent);
+--serif:"Hilton Serif","HiltonSerif",Newsreader,Georgia,serif;--sans:"Hilton Sans","HiltonSans",Mulish,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--o);color:var(--k);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;color:var(--b);text-wrap:balance}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:22px}p{margin:0}
+.in{width:100%;max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border-radius:4px;border:1px solid var(--b);background:none;color:var(--b);padding:8px 20px;font-weight:700;transition:transform .2s var(--ease),background .2s}
+button:active{transform:scale(.98)}button.p{background:var(--b);color:var(--w)}button.t{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}.blue :focus-visible{outline-color:var(--w)}
+label{display:block;font-weight:700;font-size:14px;color:var(--b)}
+input:not([type=radio]),textarea{width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1px solid var(--b);border-radius:4px;background:var(--w);font-size:16px;font-weight:400;color:var(--k)}
+.msg{font-weight:700;color:var(--b)}.msg:not(:empty){border:1px solid var(--b);border-radius:4px;padding:10px 12px;background:var(--o)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.rise{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#prev{background:var(--w);border-bottom:1px solid var(--line);font-size:14px}#prev .in{padding-block:6px;justify-content:space-between}#prev button{min-height:44px;font-size:14px}
+.bar{background:var(--b);color:var(--w)}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}.bar b{font-family:var(--serif);font-weight:500;font-size:19px}.bar button{color:var(--w)}
+</style>
+<div id="prev" hidden><div class="in row"><span><b>Preview.</b> Sample leaders and times. Entries stay on this device only.</span><button class="t" data-a="skip" id="skip" hidden>See it after the meeting</button></div></div>
+<header class="bar"><div class="in"><b>Commercial Services MEA</b><button class="t" data-a="out" id="out" hidden>Sign out</button></div></header>
+<style>
+.hero{background:var(--b);color:var(--w);flex:1;display:grid;align-items:center}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:center;padding-block:clamp(20px,4vw,56px)}
+.hero h1{color:var(--w)}.hero .lead{font-size:18px;margin-top:12px;max-width:44ch}.hero svg{width:100%;height:auto;display:block;margin-top:12px}
+.card{background:var(--w);color:var(--k);border-radius:6px;padding:clamp(18px,3vw,32px)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;padding-inline:4px}.tabs [aria-selected=true]{border-color:var(--b)}
+.card :focus-visible{outline-color:var(--b)}
+form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pin{letter-spacing:.5em;text-align:center}.small{font-size:14px}
+.st{animation:up 1s var(--ease) backwards}.s2{animation-delay:.12s}.s3{animation-delay:.24s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.arc{stroke-dasharray:2 10;stroke-linecap:round}
+.bx{animation:bx 6s linear 1s infinite both}.by{animation:by 6s 1s infinite both}
+@keyframes bx{0%,12%{transform:translateX(100px);opacity:0}16%{transform:translateX(100px);opacity:1}50%,92%{transform:translateX(460px);opacity:1}100%{transform:translateX(460px);opacity:0}}
+@keyframes by{0%,16%{transform:translateY(222px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}35%{transform:translateY(12px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}50%{transform:translateY(42px)}54%{transform:translateY(36px)}58%,100%{transform:translateY(42px)}}
+@media(prefers-reduced-motion:reduce){.bx{transform:translateX(460px)}.by{transform:translateY(42px)}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:330px;margin:4px auto 0}.hero .lead{font-size:16px}}
+</style>
+<section class="hero blue" id="auth" hidden><div class="in">
+<div><h1 class="rise">Skip level discussions</h1><p class="lead rise" style="--i:1">Spend one hour, one-to-one, with a leader above your direct manager. Raise a problem, share a suggestion or ask a question.</p>
+<svg viewBox="0 -40 560 460" role="img" aria-label="Three steps labelled You, Your manager and Leader. A speech bubble hops from you to the leader.">
+<path class="arc" d="M100 222C150 -40 330 -60 460 42" fill="none" stroke="#F0E9E6" stroke-width="3" opacity=".55"/>
+<g fill="#fff"><g class="st"><path d="M20 330h160v90H20z" fill="#F0E9E6" opacity=".22"/><circle cx="100" cy="270" r="17"/><path d="M72 330v-12a28 28 0 0 1 56 0v12z"/><text x="100" y="382" text-anchor="middle" font-size="22">You</text></g>
+<g class="st s2"><path d="M200 240h160v180H200z" fill="#F0E9E6" opacity=".22"/><g opacity=".6"><circle cx="280" cy="180" r="17"/><path d="M252 240v-12a28 28 0 0 1 56 0v12z"/></g><text x="280" y="292" text-anchor="middle" font-size="22">Your manager</text></g>
+<g class="st s3"><path d="M380 150h160v270H380z" fill="#F0E9E6"/><circle cx="460" cy="90" r="17"/><path d="M432 150v-12a28 28 0 0 1 56 0v12z"/><text x="460" y="202" text-anchor="middle" font-size="22" fill="#002F61">Leader</text></g></g>
+<g class="bx"><g class="by"><path d="M-30 -24h60a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-20l-10 11-10-11h-20a8 8 0 0 1-8-8v-24a8 8 0 0 1 8-8z" fill="#F0E9E6"/><path d="M-22-10h44M-22 2h28" stroke="#002F61" stroke-width="4" stroke-linecap="round"/></g></g>
+</svg></div>
+<div class="card rise" style="--i:2"><div class="tabs" role="tablist"><button role="tab" data-a="tab" data-v="reg" id="t-reg">First time here</button><button role="tab" data-a="tab" data-v="log" id="t-log">I have a PIN</button></div>
+<form id="f-reg"><label>Full name<input id="r-name" autocomplete="name" maxlength="80" required></label><label>Work email<input id="r-email" type="email" autocomplete="email" required></label>
+<div class="two"><label>Create a 4-digit PIN<input id="r-pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required title="Four numbers"></label><label>Repeat PIN<input id="r-pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required title="Four numbers"></label></div>
+<p class="small">You will use your email and PIN to come back to your meeting. Please don't reuse a bank or phone PIN.</p><p class="msg" role="alert"></p><button class="p">Register and choose a leader</button></form>
+<form id="f-log" hidden><label>Work email<input id="l-email" type="email" autocomplete="username" required></label><label>4-digit PIN<input id="l-pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required title="Four numbers"></label>
+<p class="msg" role="alert"></p><button class="p">Sign in</button><p class="small">Forgotten your PIN? Ask Kiran Trivedi to reset it.</p></form></div>
+</div></section>
+<style>
+main{flex:1;padding-block:clamp(24px,4vw,56px)}main .top{display:grid;gap:10px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lead-c{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:6px;background:var(--w);border-color:transparent;padding:18px;font-weight:400;color:var(--k);transition:transform .35s var(--ease),background .25s,color .25s}
+.lead-c strong{font:500 21px/1.15 var(--serif);color:var(--b)}.lead-c .n{margin-top:auto;padding-top:10px;font-weight:700;color:var(--b);font-size:14px}
+.lead-c i{font:500 20px/52px var(--serif);width:52px;height:52px;border-radius:50%;background:var(--b);color:var(--w);text-align:center;margin-bottom:8px;transition:inherit}
+@media(hover:hover){.lead-c:not(:disabled):hover{transform:translateY(-6px);background:var(--b);color:var(--w)}.lead-c:not(:disabled):hover :is(strong,.n){color:var(--w)}.lead-c:not(:disabled):hover i{background:var(--o);color:var(--b)}}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr);gap:10px}.lead-c{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:0;padding:14px}.lead-c i{grid-row:1/4;margin:0;align-self:center}.lead-c .n{padding-top:2px}}
+dialog{border:0;padding:0;border-radius:8px;width:min(480px,calc(100% - 32px));max-height:88dvh;color:var(--k);background:var(--w)}dialog[open]{animation:rise .45s var(--ease)}dialog::backdrop{background:color-mix(in srgb,var(--b) 70%,transparent)}
+dialog>div{padding:24px;display:grid;gap:16px}
+@media(max-width:520px){dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0}dialog>div{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
+.slot{display:flex;align-items:center;gap:14px;border:1px solid var(--b);border-radius:6px;padding:12px 14px;cursor:pointer;font-weight:400;font-size:16px;color:var(--k);transition:background .2s,color .2s}
+.slot b{display:block}.slot em{margin-inline-start:auto;font-style:normal;font-size:14px}.slot input{width:20px;height:20px;accent-color:var(--b);flex:none;margin:0}
+.slot:has(:checked){background:var(--b);color:var(--w)}.slot:has(:checked) input{accent-color:var(--w)}.slot:has(:disabled){cursor:not-allowed;border-style:dashed;border-color:var(--line);background:var(--o)}
+.slot:has(:focus-visible){outline:3px solid var(--b);outline-offset:2px}
+.tick{background:var(--b);color:var(--w);border-radius:8px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);overflow:hidden;animation:settle .8s var(--ease)}
+@keyframes settle{0%{opacity:0;transform:translateY(-26px) rotate(-1.5deg)}60%{transform:translateY(4px) rotate(.3deg)}}
+.tick .d{background:var(--w);color:var(--b);padding:28px clamp(22px,5vw,56px);text-align:center;display:grid;align-content:center;border-inline-end:3px dotted var(--b);font-weight:700}.tick .d span{font:500 clamp(64px,10vw,104px)/1 var(--serif)}
+.tick .x{padding:clamp(20px,4vw,44px);display:grid;gap:10px;align-content:center}.tick h2,.tick h3{color:var(--w)}
+.acts{margin-block:16px 28px}
+@media(max-width:560px){.tick{grid-template-columns:minmax(0,1fr)}.tick .d{border:0;border-bottom:3px dotted var(--b);padding:16px}}
+.fb{display:grid;gap:18px;max-width:720px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;border-bottom:1px solid var(--line);padding-bottom:12px}legend{float:inline-start;flex:1 1 220px;padding:0;font-weight:700;color:var(--b)}
+.stars{display:flex}.stars label{position:relative;width:46px;height:46px;display:grid;place-items:center;cursor:pointer}.stars input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.stars svg{width:32px;fill:none;stroke:var(--b);stroke-width:1.5;transition:fill .15s,transform .35s var(--ease)}.stars .on svg{fill:var(--b);transform:scale(1.1)}.stars :focus-visible+svg{outline:3px solid var(--b);border-radius:4px}
+</style>
+<main class="in" id="team" hidden></main>
+<dialog id="dlg" aria-labelledby="d-h"><div id="d-in"></div></dialog>
+<style>
+footer{background:var(--b);color:var(--w);font-size:14px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding-block:8px}
+</style>
+<footer class="blue"><div class="in"><span id="copy"></span></div></footer>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=window.SKIP_LEVEL||{},LIVE=!!(cfg.url&&cfg.key);
+const QS=['Open to listening','Receptive to suggestions','Made me feel comfortable'];
+const fmt=(at,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',...o}).format(new Date(at));
+const day=at=>fmt(at,{weekday:'short',day:'numeric',month:'short'}),hm=at=>fmt(at,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const span=at=>hm(at)+' to '+hm(+new Date(at)+36e5);
+const E={name:'Please enter the full name.',email:'Please check the email address.',pin:'The PIN must be four numbers.',exists:'This email is already registered. Use "I have a PIN" to sign in.',bad:'That email and PIN do not match. Please try again.',locked:'Too many wrong tries. Please wait 15 minutes, then try again.',taken:'Someone has just taken that time. Please choose another.',started:'This meeting has already started, so it can no longer be changed.',early:'Feedback opens once the meeting has finished.',rating:'Ratings go from 1 to 5.',net:'The page could not reach the server. Please check your connection and try again.'};
+const why=r=>r.error==='domain'?'Please use your work email ending in @'+r.domain+'.':E[r.error]||'Something went wrong. Please try again.';
+const store=(()=>{const m={};return{get(k){try{return sessionStorage.getItem(k)}catch{return m[k]??null}},set(k,v){m[k]=v;try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{}}}})();
+
+/* ---- Preview mode: the same rules as the database, kept in this browser ---- */
+const K='skip-level-preview';let D;
+const seed=()=>{const d=[14,18,19,20,21,25,26,27,28],a=(x,h)=>new Date(`2027-01-${d[x%9]}T${h}:00+04:00`).toISOString();
+ return{off:0,domain:'hilton.com',members:[],leaders:[...Array(8)].map((_,i)=>({id:i+1,name:'Leader '+(i+1),title:'Job title',slots:[[i,'10:00'],[i+3,'14:00'],[i+6,'11:00']].map(([x,h],j)=>({id:i+1+'-'+j,at:a(x,h),taken:(i*3+j)%7===2}))}))}};
+const load=()=>{if(!D){try{D=JSON.parse(localStorage.getItem(K))}catch{}D=D||seed()}return D};
+const mock=(f,a)=>{const d=load(),now=Date.now()+d.off,save=r=>{try{localStorage.setItem(K,JSON.stringify(d))}catch{}return r};
+ const find=id=>{for(const l of d.leaders)for(const s of l.slots)if(s?.id===id)return{l,s}},who=id=>d.members.find(m=>m.slot===id),u=d.members.find(m=>m.id===a.p_token),mine=u?.slot&&find(u.slot),begun=mine&&+new Date(mine.s.at)<=now;
+ if(f==='sl_register'){const e=a.p_email.trim().toLowerCase();if(a.p_name.trim().length<2)return{error:'name'};if(d.domain&&e.split('@')[1]!==d.domain)return{error:'domain',domain:d.domain};let m=d.members.find(x=>x.email===e);if(m&&!m.nopin)return{error:'exists'};if(!m)d.members.push(m={id:'m'+Date.now(),email:e});Object.assign(m,{name:a.p_name.trim(),pin:a.p_pin,nopin:false});return save({token:m.id})}
+ if(f==='sl_login'){const m=d.members.find(x=>x.email===a.p_email.trim().toLowerCase()&&!x.nopin&&x.pin===a.p_pin);return m?{token:m.id}:{error:'bad'}}
+ if(!u)return{error:'session'};
+ if(f==='sl_me')return{name:u.name,leaders:d.leaders.filter(l=>l.slots.some(Boolean)).map(l=>({...l,slots:l.slots.filter(Boolean).map(s=>({id:s.id,at:s.at,s:s.id===u.slot?'mine':s.taken||who(s.id)?'taken':+new Date(s.at)<=now?'past':'open'})).sort((x,y)=>x.at<y.at?-1:1)})),booking:mine?{leader:mine.l.name,title:mine.l.title,at:mine.s.at,started:begun,ended:+new Date(mine.s.at)+36e5<=now,...u.fb,sent:!!u.fb}:null};
+ if(f==='sl_book'){if(begun)return{error:'started'};const t=find(a.p_slot);if(!t||t.s.taken||(who(a.p_slot)&&who(a.p_slot)!==u)||+new Date(t.s.at)<=now)return{error:'taken'};u.slot=a.p_slot;return save({ok:true})}
+ if(f==='sl_cancel'){if(begun)return{error:'started'};u.slot=null;return save({ok:true})}
+ if(f==='sl_feedback'){if(!mine||+new Date(mine.s.at)+36e5>now)return{error:'early'};u.fb={r1:a.p_r1,r2:a.p_r2,r3:a.p_r3,note:a.p_note};return save({ok:true})}};
+
+const api=async(f,a)=>{if(!LIVE)return JSON.parse(JSON.stringify(mock(f,a)));
+ try{const r=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify(a),signal:AbortSignal.timeout(15000)});return r.ok?await r.json():{error:'net'}}catch{return{error:'net'}}};
+
+/* ---- Team member screens ---- */
+let tok=store.get('sl-token'),me=null,changing=false,open=null;
+const show=v=>{for(const x of['auth','team'])$('#'+x).hidden=x!==v;$('#out').hidden=v==='auth';$('#skip').hidden=!(v==='team'&&me?.booking&&!me.booking.ended);$('#prev').hidden=LIVE};
+const tab=v=>{for(const x of['reg','log']){$('#f-'+x).hidden=x!==v;$('#t-'+x).setAttribute('aria-selected',x===v)}};
+const say=(f,t)=>{f.querySelector('.msg').textContent=t};
+const initials=n=>n.split(/\s+/).map(w=>w[0]).filter((_,i,a)=>!i||i===a.length-1).join('').toUpperCase();
+const gone=()=>{tok=null;me=null;changing=false;store.set('sl-token',null);$('#dlg').close();show('auth')};
+const refresh=async quiet=>{const r=await api('sl_me',{p_token:tok});if(r.error==='session')return gone();if(r.error){if(!quiet){if(me)return;$('#team').innerHTML=`<div class="top"><p class="msg">${E.net}</p><div><button class="p" data-a="retry">Try again</button></div></div>`;show('team')}return}
+ if(quiet&&JSON.stringify(r)===JSON.stringify(me))return;me=r;draw(quiet);if(open&&$('#dlg').open)sheet()};
+const draw=quiet=>{const b=me.booking,T=$('#team');show('team');
+ if(b&&!changing){T.innerHTML=`<div class="top"><h2>${b.ended?`Thank you, ${esc(me.name.split(' ')[0])}`:`You're booked, ${esc(me.name.split(' ')[0])}`}</h2></div>
+ <section class="tick blue"><div class="d">${esc(fmt(b.at,{weekday:'long'}))}<span>${esc(fmt(b.at,{day:'numeric'}))}</span>${esc(fmt(b.at,{month:'long',year:'numeric'}))}</div><div class="x"><h2>${esc(b.leader)}</h2><p>${esc(b.title)}</p><h3>${esc(span(b.at))}, Dubai time</h3><p>${b.ended?'This meeting has finished.':'One hour, one-to-one. Kiran will send you a calendar invite.'}</p></div></section>
+ ${b.started?'<div class="acts"></div>':`<div class="row acts" id="acts"><button data-a="change">Change my booking</button><button class="t" data-a="ask">Cancel booking</button></div>`}
+ ${b.ended?feedback(b):b.started?'':'<p>After the meeting, sign in again here if you would like to leave short feedback. It is optional.</p>'}<p class="msg" id="tm" role="alert"></p>`;if(b.ended)paint();return}
+ T.innerHTML=`<div class="top"><h2>${changing?'Choose a new time':`Welcome, ${esc(me.name.split(' ')[0])}. Choose a leader`}</h2><p>Pick someone who is not your direct manager. Each time can be booked by one person only, and all times are Dubai time.</p>${changing?'<div><button data-a="keep">Keep my current booking</button></div>':''}</div>
+ ${me.leaders.length?'':'<p class="msg">Times will appear here soon. Please check back later.</p>'}
+ <div class="grid">${me.leaders.map((l,i)=>{const n=l.slots.filter(s=>s.s==='open').length;return`<button class="lead-c ${quiet?'':'rise'}" style="--i:${i}" data-a="lead" data-id="${esc(l.id)}" ${n?'':'disabled'}><i aria-hidden="true">${esc(initials(l.name))}</i><strong>${esc(l.name)}</strong><span>${esc(l.title)}</span><span class="n">${n?`${n} ${n>1?'times':'time'} open`:'Fully booked'}</span></button>`}).join('')}</div>`};
+const sheet=msg=>{const l=me.leaders.find(x=>x.id===open);if(!l)return $('#dlg').close();const was=$('#dlg input:checked')?.value;
+ $('#d-in').innerHTML=`<div><h2 id="d-h">${esc(l.name)}</h2><p>${esc(l.title)}</p></div><form id="f-book" style="gap:10px">${l.slots.map(s=>`<label class="slot"><input type="radio" name="slot" value="${esc(s.id)}" ${s.s==='open'?'':'disabled'} ${s.s==='open'&&s.id===was?'checked':''}><span><b>${esc(day(s.at))}</b>${esc(span(s.at))}</span><em>${{open:'Open',taken:'Taken',mine:'Your booking',past:'Passed'}[s.s]}</em></label>`).join('')}<p class="msg" role="alert">${esc(msg||'')}</p><div class="row"><button class="p">Confirm booking</button><button type="button" class="t" data-a="close">Back</button></div></form>`};
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" stroke-linejoin="round"/></svg>';
+const feedback=b=>`<form id="f-fb" class="card fb rise" style="--i:3"><div><h2>How was the meeting?</h2><p>Everything here is optional. Rate as many as you like, from 1 to 5 stars.</p></div>
+ ${QS.map((q,i)=>`<fieldset><legend>${q}</legend><div class="stars">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="r${i+1}" value="${n}" aria-label="${n} of 5" ${b['r'+(i+1)]===n?'checked':''}>${star}</label>`).join('')}</div></fieldset>`).join('')}
+ <label>Anything you would like to add (optional)<textarea id="fb-note" rows="4" maxlength="1500">${esc(b.note)}</textarea></label><p class="small">Kiran, who organises these discussions, can see your feedback with your name. Leaders and other team members cannot see it on this page.</p><p class="msg" role="status">${b.sent?'Your feedback is saved. You can still change it.':''}</p><div class="row"><button class="p">${b.sent?'Update feedback':'Send feedback'}</button><button type="button" class="t" data-a="clear">Clear ratings</button></div></form>`;
+const paint=()=>document.querySelectorAll('.stars').forEach(s=>{const v=+(s.querySelector(':checked')?.value||0);s.querySelectorAll('label').forEach((l,i)=>l.classList.toggle('on',i<v))});
+
+/* ---- Events ---- */
+const acts={tab:b=>tab(b.dataset.v),retry:()=>refresh(),
+ out:()=>gone(),
+ lead:b=>{open=+b.dataset.id;$('#d-in').innerHTML='';sheet();$('#dlg').showModal()},close:()=>$('#dlg').close(),
+ change:()=>{changing=true;draw();refresh(true)},keep:()=>{changing=false;draw()},
+ ask:()=>{$('#acts').innerHTML='<b>Cancel this booking? The time will open for others.</b><button class="p" data-a="cancel">Yes, cancel it</button><button data-a="keep">Keep it</button>'},
+ cancel:async()=>{const r=await api('sl_cancel',{p_token:tok});if(r.error&&r.error!=='session')$('#tm').textContent=why(r);else refresh()},
+ clear:()=>{document.querySelectorAll('.stars input').forEach(i=>i.checked=false);paint()},
+ skip:()=>{const d=load();d.off=+new Date(me.booking.at)+2*36e5-Date.now();refresh()},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b);else if(e.target===$('#dlg'))$('#dlg').close()});
+document.addEventListener('change',e=>{if(e.target.closest('.stars'))paint()});
+const sub={'f-reg':async f=>{if($('#r-pin').value!==$('#r-pin2').value)return say(f,'The two PINs are different. Please type them again.');return enter(f,await api('sl_register',{p_name:$('#r-name').value,p_email:$('#r-email').value,p_pin:$('#r-pin').value}))},
+ 'f-log':async f=>enter(f,await api('sl_login',{p_email:$('#l-email').value,p_pin:$('#l-pin').value})),
+ 'f-book':async f=>{const s=f.querySelector(':checked');if(!s)return say(f,'Please choose a time first.');const r=await api('sl_book',{p_token:tok,p_slot:s.value});if(r.error){await refresh(true);if($('#dlg').open)sheet(why(r));return}$('#dlg').close();changing=false;await refresh();scrollTo({top:0,behavior:'smooth'})},
+ 'f-fb':async f=>{const v=n=>+(f.querySelector(`[name=${n}]:checked`)?.value||0)||null,a={p_token:tok,p_r1:v('r1'),p_r2:v('r2'),p_r3:v('r3'),p_note:$('#fb-note').value};if(!a.p_r1&&!a.p_r2&&!a.p_r3&&!a.p_note.trim()&&!me.booking.sent)return say(f,'Nothing to send yet. You can also simply close the page.');const r=await api('sl_feedback',a);if(r.error==='session')return gone();if(r.error)return say(f,why(r));me.booking.sent=true;f.querySelector('.p').textContent='Update feedback';say(f,'Thank you. Your feedback is saved.')},
+};
+const enter=async(f,r)=>{if(r.error)return say(f,why(r));say(f,'');f.reset();tok=r.token;store.set('sl-token',tok);me=null;await refresh();scrollTo(0,0)};
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');if(b.disabled)return;b.disabled=true;try{await sub[f.id](f)}finally{b.disabled=false}});
+setInterval(()=>{if(tok&&me&&!document.hidden&&!$('#team').hidden&&(!me.booking||changing))refresh(true)},15000);
+$('#copy').textContent=`© ${new Date().getFullYear()} Hilton – Confidential & Proprietary`;
+tab('reg');tok?refresh():show('auth');
+}
+</script>
+</body>
+</html>
